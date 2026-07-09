@@ -33,7 +33,13 @@ const escapeHtml = (value: string) =>
 const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 async function sendEmail(env: Env, data: Required<Pick<ContactBody, "name" | "email" | "message">> & { company?: string }) {
-  if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) return;
+  if (!env.RESEND_API_KEY) {
+  throw new Error("Missing RESEND_API_KEY");
+}
+
+if (!env.CONTACT_TO_EMAIL) {
+  throw new Error("Missing CONTACT_TO_EMAIL");
+}
 
   const from = env.FROM_EMAIL || "BitFlow Contact <onboarding@resend.dev>";
   const safeName = escapeHtml(data.name);

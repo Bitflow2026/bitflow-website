@@ -1,0 +1,10 @@
+name = "bitflowjo"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-07-01"
+
+# After you create the D1 database in Cloudflare, add its database_id below.
+# Cloudflare Pages dashboard can also create this binding visually.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "bitflowjo_contact_submissions"
+# database_id = "PASTE_DATABASE_ID_HERE"
